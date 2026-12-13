@@ -115,8 +115,8 @@ def chat(req: ChatRequest):
                 if delta:
                     yield f"data: {json.dumps({'token': delta})}\n\n"
             yield "data: [DONE]\n\n"
-        except Exception as exc:  # noqa: BLE001 – im Test alles ans Frontend melden
-            yield f"data: {json.dumps({'error': str(exc)})}\n\n"
+        except Exception:  # noqa: BLE001 – keine internen Details im Stream
+            yield f"data: {json.dumps({'error': 'Antwort abgebrochen. Prüfe den lokalen Modelldienst.'})}\n\n"
 
     return StreamingResponse(event_stream(), media_type="text/event-stream")
 
