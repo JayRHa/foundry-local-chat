@@ -31,6 +31,8 @@ It is intentionally minimal: no auth, no database, no build step. The point is t
 
 ## Quickstart
 
+For a repeatable dependency set, use Python 3.12 on Linux x86-64 in a fresh virtual environment. From the repository root run `python -m pip install -r requirements.txt -c constraints-py312.txt`. The [December 2026 snapshot](constraints-py312.txt) includes transitive dependencies. It was checked with the package resolver. Cloud resources, model availability and permissions still need separate verification.
+
 ```bash
 git clone https://github.com/JayRHa/foundry-local-chat.git
 cd foundry-local-chat
@@ -41,7 +43,7 @@ foundry model run qwen2.5-0.5b --device CPU
 
 # Python deps
 python -m venv .venv && source .venv/bin/activate
-pip install foundry-local-sdk openai fastapi uvicorn
+python -m pip install -r requirements.txt
 
 python app.py
 ```
@@ -49,6 +51,8 @@ python app.py
 Then open **http://127.0.0.1:8765** in the browser. The server auto-detects the endpoint and selected model and prints them on startup.
 
 ## How It Works
+
+Open [model info](http://127.0.0.1:8765/api/info) after startup. Check that the selected model ID matches your cached model. Ask *Reply with just the word ready.* Look for a streamed reply and try a second turn. If the ID is missing, verify `foundry service status` and the model filter. Keep this unauthenticated service on loopback.
 
 ```mermaid
 flowchart LR
